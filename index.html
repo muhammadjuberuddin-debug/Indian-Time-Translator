@@ -74,6 +74,15 @@ function formatInZone(date, timeZone) {
   }).format(date);
 }
 
+function updateClock() {
+  const now = new Date();
+  for (const z of zones) {
+    document.getElementById(z.id).textContent = formatInZone(now, z.tz);
+  }
+}
+
+updateClock();
+setInterval(updateClock, 1000);
 </script>
 </body>
 </html>
